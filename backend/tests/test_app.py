@@ -139,6 +139,14 @@ def test_transparent_pictures_are_put_on_white(client):
     assert min(thumb.getpixel((5, 5))) > 250
 
 
+def test_16_bit_grey_pictures_keep_their_shades(client):
+    out = io.BytesIO()
+    Image.fromarray(np.full((30, 40), 32768, dtype=np.uint16)).save(out, "PNG")
+    key = add(client, out.getvalue())["photo"]["id"]
+    thumb = Image.open(io.BytesIO(client.get(f"/api/photos/{key}/thumb").content))
+    assert all(abs(c - 128) < 5 for c in thumb.getpixel((5, 5)))
+
+
 @pytest.mark.parametrize("data", [b"", b"not a photo", photo("red", "GIF"), photo("red", size=(400, 400))[:200]])
 def test_bad_files_are_explained(client, data):
     for path in ("/api/photos", "/api/search"):

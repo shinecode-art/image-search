@@ -28,6 +28,9 @@ def open_photo(data: bytes) -> tuple[Image.Image, str]:
             if image.width * image.height > MAX_PIXELS:
                 raise BadPhoto("This photo is too large. The limit is 60 megapixels.")
             image = ImageOps.exif_transpose(image)  # turn phone photos the right way up
+            if image.mode.startswith("I"):
+                # 16-bit grey, as scanners make. A plain convert would turn nearly every shade white.
+                image = Image.fromarray((np.asarray(image) / 257).round().clip(0, 255).astype(np.uint8))
             if image.mode != "RGB":
                 # Put transparent pictures on white. A plain convert would show whatever colour is hidden there.
                 rgba = image.convert("RGBA")

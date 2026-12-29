@@ -63,3 +63,11 @@ The tests use a small stand-in for the model, so they take seconds.
 - JPEG, PNG and WebP photos, up to 30 MB and 60 megapixels. iPhone HEIC photos need converting first.
 - There is no login. It is made to run on your own computer, so add a login before putting it online.
 - To use another address, list it in the `ALLOWED_HOSTS` setting.
+
+## Demo photos
+
+The 160 photos in `demo` are by photographers on Flickr, resized, and shared under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). `demo/credits.json` names each photographer and links to the original, and the app shows this under each photo.
+
+## How it was made
+
+I built this with the help of AI coding assistants.

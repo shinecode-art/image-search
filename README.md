@@ -2,6 +2,8 @@
 
 Find your photos by describing what is in them. No tags or file names needed.
 
+![Results for the search: a boat on the water](screenshot.png)
+
 - **Search with words**, such as "a dog on a beach", in English, Malay and other languages.
 - **Search with a photo**, or find photos similar to one you have.
 - **Private.** The AI model runs on your own computer, so photos never leave it. No API key and no cost.
